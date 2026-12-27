@@ -1,3 +1,4 @@
+// Credit: Velink dibuat oleh Khai (https://github.com/zakeaddon-ops).
 import { hasValidAdminSession } from "../lib/admin-auth.js";
 import { readClickCounts, readProfile, saveProfile } from "../lib/profile-store.js";
 

@@ -1,3 +1,4 @@
+// Credit: Velink dibuat oleh Khai (https://github.com/zakeaddon-ops).
 import crypto from "node:crypto";
 import { createAdminSessionCookie } from "../lib/admin-auth.js";
 

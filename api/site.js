@@ -1,3 +1,4 @@
+// Credit: Velink dibuat oleh Khai (https://github.com/zakeaddon-ops).
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { readProfile } from "../lib/profile-store.js";

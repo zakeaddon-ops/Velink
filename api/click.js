@@ -1,3 +1,4 @@
+// Credit: Velink dibuat oleh Khai (https://github.com/zakeaddon-ops).
 import { getRedisConfig, redisCommand } from "../lib/upstash.js";
 import { readProfile } from "../lib/profile-store.js";
 

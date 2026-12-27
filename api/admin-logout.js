@@ -1,3 +1,4 @@
+// Credit: Velink dibuat oleh Khai (https://github.com/zakeaddon-ops).
 import { clearAdminSessionCookie } from "../lib/admin-auth.js";
 
 export default function handler(req, res) {
