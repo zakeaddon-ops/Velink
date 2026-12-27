@@ -1,5 +1,7 @@
 # 🔗 Velink
 
+![Banner Velink](assets/velink-cover.webp)
+
 ### Satu link untuk semuanya.
 
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel&logoColor=white)](https://vercel.com/)
