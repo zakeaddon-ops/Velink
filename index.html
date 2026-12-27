@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ec">
+  <meta name="description" content="Satu link untuk semuanya. Temukan semua link penting di satu tempat.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="__PROFILE_NAME__ — Velink">
+  <meta property="og:description" content="__PROFILE_BIO__">
+  <meta property="og:url" content="__SITE_URL__">
+  <meta property="og:image" content="__PROFILE_PHOTO__">
+  <meta name="twitter:title" content="__PROFILE_NAME__ — Velink">
+  <meta name="twitter:description" content="__PROFILE_BIO__">
+  <meta name="twitter:image" content="__PROFILE_PHOTO__">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="__SITE_URL__">
+  <title>__PROFILE_NAME__ — Velink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f8f5ec;
+      --page-glow: #ffe98a;
+      --surface: #fffefa;
+      --ink: #191919;
+      --muted: #77746d;
+      --accent: #d4f05b;
+      --accent-ink: #191919;
+      --border: #191919;
+      --shadow: 5px 5px 0 #191919;
+      --radius: 19px;
+      --line: 1px solid rgba(25, 25, 25, .09);
+      --card-backdrop: none;
+    }
+    body.theme-neo {
+      --page: #fbf7ea; --page-glow: #ffe66d; --surface: #fffefa; --ink: #161616;
+      --muted: #5d594e; --accent: #dfff58; --accent-ink: #161616;
+      --border: #161616; --shadow: 5px 5px 0 #161616; --radius: 16px;
+      --line: 3px solid var(--border);
+    }
+    body.theme-dark {
+      color-scheme: dark;
+      --page: #10101b; --page-glow: #251540; --surface: #191927; --ink: #f6f5ff;
+      --muted: #aaa7c0; --accent: #a978ff; --accent-ink: #fff;
+      --border: rgba(182, 145, 255, .42); --shadow: 0 0 24px rgba(151, 87, 255, .16);
+      --radius: 20px; --line: 1px solid rgba(151, 121, 255, .19);
+    }
+    body.theme-pastel {
+      --page: #fff4f6; --page-glow: #f3dcff; --surface: #fffafd; --ink: #382b43;
+      --muted: #85758d; --accent: #d9c2ff; --accent-ink: #382b43;
+      --border: rgba(115, 77, 126, .08); --shadow: 0 12px 28px rgba(121, 86, 134, .1);
+      --radius: 26px; --line: 1px solid rgba(115, 77, 126, .1);
+    }
+    body.theme-glass {
+      --page: #3d2676; --page-glow: #da75bb; --surface: rgba(255,255,255,.13); --ink: #fff;
+      --muted: rgba(255,255,255,.75); --accent: rgba(255,255,255,.2); --accent-ink: #fff;
+      --border: rgba(255,255,255,.3); --shadow: 0 18px 48px rgba(27,13,61,.2);
+      --radius: 23px; --line: 1px solid rgba(255,255,255,.23); --card-backdrop: blur(18px);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      margin: 0; min-height: 100vh; padding: 48px 20px 24px;
+      color: var(--ink); background: radial-gradient(ellipse at 50% 0, var(--page-glow), transparent 48%), var(--page);
+      font-family: "DM Sans", sans-serif; transition: background .35s ease, color .35s ease;
+    }
+    button { font: inherit; }
+    .page { width: min(100%, 470px); margin: 0 auto; animation: rise .7s cubic-bezier(.2,.75,.25,1) both; }
+    .brand { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 auto 29px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .brand-mark { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 8px; color: var(--accent-ink); background: var(--accent); font: 700 14px "Space Grotesk", sans-serif; letter-spacing: 0; }
+    .profile { text-align: center; }
+    .avatar-wrap { position: relative; display: inline-block; margin-bottom: 15px; }
+    .avatar { display: block; width: 108px; height: 108px; border: var(--line); border-radius: 50%; object-fit: cover; background: var(--surface); box-shadow: var(--shadow); }
+    .online-dot { position: absolute; right: 3px; bottom: 6px; width: 17px; height: 17px; border: 3px solid var(--page); border-radius: 50%; background: #77d497; }
+    h1 { margin: 0; font: 700 29px/1.2 "Space Grotesk", sans-serif; letter-spacing: -.04em; }
+    .handle { margin: 6px 0 0; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .bio { max-width: 360px; margin: 13px auto 0; color: var(--muted); font-size: 14px; line-height: 1.65; white-space: pre-line; }
+    .actions { display: flex; justify-content: center; gap: 10px; margin: 21px 0 23px; }
+    .round-action { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 0 14px; border: var(--line); border-radius: 99px; color: var(--ink); background: var(--surface); box-shadow: var(--shadow); backdrop-filter: var(--card-backdrop); cursor: pointer; font-size: 12px; font-weight: 700; transition: transform .2s, box-shadow .2s; }
+    .round-action:hover { transform: translateY(-2px); }
+    .round-action svg { width: 16px; height: 16px; }
+    .link-list { display: grid; gap: 12px; }
+    .link-card { position: relative; display: flex; align-items: center; width: 100%; min-height: 66px; padding: 11px 15px; overflow: hidden; border: var(--line); border-radius: var(--radius); color: var(--ink); background: var(--surface); box-shadow: var(--shadow); backdrop-filter: var(--card-backdrop); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; animation: link-in .48s both; }
+    .link-card:hover { transform: translateY(-3px); }
+    .link-card:active { transform: scale(.985); }
+    body.theme-dark .link-card:hover { box-shadow: 0 0 25px rgba(82, 226, 255, .25); border-color: #52e2ff; }
+    .link-icon { display: grid; flex: 0 0 40px; width: 40px; height: 40px; margin-right: 12px; place-items: center; border-radius: calc(var(--radius) - 6px); color: var(--accent-ink); background: var(--accent); font-size: 20px; }
+    .link-label { flex: 1; font-size: 14px; font-weight: 700; text-align: center; }
+    .link-arrow { width: 17px; height: 17px; margin-left: 10px; color: var(--muted); }
+    .empty-links { display: none; padding: 25px 16px; border: var(--line); border-radius: var(--radius); color: var(--muted); background: var(--surface); text-align: center; font-size: 14px; }
+    footer { margin-top: 29px; color: var(--muted); font-size: 11px; text-align: center; }
+    footer a { color: inherit; text-decoration: none; font-weight: 700; }
+    .music-button { position: fixed; right: max(18px, calc((100vw - 520px) / 2)); bottom: 20px; display: none; width: 48px; height: 48px; place-items: center; border: var(--line); border-radius: 50%; color: var(--accent-ink); background: var(--accent); box-shadow: var(--shadow); cursor: pointer; }
+    .music-button.visible { display: grid; }
+    .music-button svg { width: 20px; height: 20px; }
+    .modal-backdrop { position: fixed; z-index: 5; inset: 0; display: none; padding: 20px; place-items: center; background: rgba(12, 12, 20, .58); backdrop-filter: blur(5px); }
+    .modal-backdrop.open { display: grid; }
+    .modal { position: relative; width: min(100%, 340px); padding: 28px 22px 22px; border: var(--line); border-radius: var(--radius); color: var(--ink); background: var(--surface); box-shadow: var(--shadow); backdrop-filter: var(--card-backdrop); text-align: center; animation: rise .25s ease both; }
+    .modal h2 { margin: 0 0 7px; font: 700 21px "Space Grotesk", sans-serif; }
+    .modal p { margin: 0 0 19px; color: var(--muted); font-size: 13px; }
+    .qr-image { width: 190px; height: 190px; padding: 9px; border-radius: 15px; background: #fff; }
+    .modal-close { position: absolute; top: 11px; right: 12px; display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 50%; color: var(--ink); background: transparent; cursor: pointer; font-size: 22px; }
+    .modal-link { margin-top: 13px; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+    .notice { min-height: 16px; margin-top: 10px; color: #d45454; font-size: 12px; text-align: center; }
+    .admin-page { width: min(100%, 760px); margin: 0 auto; animation: rise .5s ease both; }
+    .admin-page[hidden] { display: none; }
+    .admin-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 19px; }
+    .admin-heading h1 { font-size: 26px; }
+    .admin-heading p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .admin-card { margin-bottom: 16px; padding: 22px; border: var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); backdrop-filter: var(--card-backdrop); }
+    .admin-card h2 { margin: 0 0 16px; font: 700 17px "Space Grotesk", sans-serif; }
+    .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .admin-field { display: grid; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .admin-field.full { grid-column: 1 / -1; }
+    .admin-field input, .admin-field textarea, .admin-field select, .link-row input { width: 100%; min-height: 42px; padding: 10px 11px; border: var(--line); border-radius: 11px; color: var(--ink); background: var(--page); font: 500 14px "DM Sans", sans-serif; }
+    .admin-field textarea { min-height: 78px; resize: vertical; }
+    .admin-button { min-height: 40px; padding: 0 15px; border: var(--line); border-radius: 11px; color: var(--accent-ink); background: var(--accent); box-shadow: var(--shadow); cursor: pointer; font-size: 12px; font-weight: 800; }
+    .admin-button:disabled { cursor: wait; opacity: .65; }
+    .admin-button.secondary { color: var(--ink); background: var(--surface); }
+    .admin-actions { display: flex; align-items: center; gap: 10px; margin-top: 17px; }
+    .admin-error { min-height: 16px; margin: 12px 0 0; color: #d45454; font-size: 12px; }
+    .admin-success { color: #258647; }
+    .click-summary { margin: -3px 0 13px; color: var(--muted); font-size: 12px; }
+    .link-rows { display: grid; gap: 9px; }
+    .link-row { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(150px, 1.7fr) 62px auto; gap: 8px; align-items: center; }
+    .link-row input { min-width: 0; min-height: 39px; font-size: 12px; }
+    .row-icon { text-align: center; }
+    .row-tools { display: flex; align-items: center; gap: 4px; }
+    .row-button { width: 31px; height: 31px; border: var(--line); border-radius: 9px; color: var(--ink); background: var(--surface); cursor: pointer; font-weight: 700; }
+    .row-button.delete { color: #c33; }
+    @media (max-width: 560px) {
+      .admin-card { padding: 17px; }
+      .admin-grid { grid-template-columns: 1fr; }
+      .admin-field.full { grid-column: auto; }
+      .link-row { grid-template-columns: minmax(0, 1fr) 58px auto; }
+      .link-row input[data-field="url"] { grid-column: 1 / -1; grid-row: 2; }
+      .link-row input[data-field="label"] { grid-column: 1; grid-row: 1; }
+      .link-row input[data-field="icon"] { grid-column: 2; grid-row: 1; }
+      .link-row .row-tools { grid-column: 3; grid-row: 1; }
+      .admin-heading h1 { font-size: 23px; }
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes link-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 480px) { body { padding: 30px 18px 22px; } .brand { margin-bottom: 24px; } .avatar { width: 100px; height: 100px; } h1 { font-size: 27px; } .link-card { min-height: 64px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body class="theme-neo">
+  <main class="page" id="public-page">
+    <div class="brand"><span class="brand-mark">v.</span><span>Velink</span></div>
+    <section class="profile" aria-labelledby="profile-name">
+      <div class="avatar-wrap">
+        <img class="avatar" id="profile-photo" src="https://api.dicebear.com/9.x/notionists/svg?seed=velink-demo" alt="Foto profil">
+        <span class="online-dot" aria-hidden="true"></span>
+      </div>
+      <h1 id="profile-name">Nama Kamu</h1>
+      <p class="handle" id="profile-handle">@username</p>
+      <p class="bio" id="profile-bio">Semua yang kamu cari, ada di sini ✨</p>
+      <div class="actions">
+        <button class="round-action" id="share-button" type="button" aria-label="Bagikan halaman ini">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"></path></svg>
+          Bagikan
+        </button>
+        <button class="round-action" id="qr-button" type="button" aria-label="Tampilkan QR code">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v2m-6 4h3m3-3v4"></path></svg>
+          QR Code
+        </button>
+      </div>
+    </section>
+    <nav class="link-list" id="link-list" aria-label="Semua tautan"></nav>
+    <div class="empty-links" id="empty-links">Belum ada tautan yang ditambahkan.</div>
+    <p class="notice" id="load-notice" role="status" aria-live="polite"></p>
+    <footer>Dibuat dengan <strong>Velink</strong></footer>
+  </main>
+  <section class="admin-page" id="admin-page" hidden>
+    <header class="admin-heading">
+      <div><h1>Dashboard Velink</h1><p>Kelola profil dan semua tautanmu.</p></div>
+      <button class="admin-button secondary" id="admin-logout" type="button" hidden>Keluar</button>
+    </header>
+    <section class="admin-card" id="login-card">
+      <h2>Masuk sebagai admin</h2>
+      <form id="login-form">
+        <label class="admin-field">Password admin
+          <input id="admin-password" type="password" autocomplete="current-password" required>
+        </label>
+        <div class="admin-actions"><button class="admin-button" type="submit">Masuk</button></div>
+        <p class="admin-error" id="login-error" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <div id="dashboard" hidden>
+      <section class="admin-card">
+        <h2>Profil &amp; tampilan</h2>
+        <form id="profile-form">
+          <div class="admin-grid">
+            <label class="admin-field">Nama
+              <input name="name" maxlength="80" required>
+            </label>
+            <label class="admin-field">Username
+              <input name="username" maxlength="40" placeholder="@username" required>
+            </label>
+            <label class="admin-field full">Bio
+              <textarea name="bio" maxlength="280"></textarea>
+            </label>
+            <label class="admin-field full">URL foto profil (HTTPS)
+              <input name="photoUrl" type="url" inputmode="url" placeholder="https://..." required>
+            </label>
+            <label class="admin-field">Tema
+              <select name="theme">
+                <option value="neo">Neo-brutalism</option>
+                <option value="dark">Dark neon</option>
+                <option value="pastel">Pastel</option>
+                <option value="glass">Glassmorphism</option>
+              </select>
+            </label>
+            <label class="admin-field">URL musik (HTTPS, opsional)
+              <input name="musicUrl" type="url" inputmode="url" placeholder="https://...">
+            </label>
+          </div>
+          <div class="admin-actions"><button class="admin-button" type="submit">Simpan profil</button></div>
+          <p class="admin-error" id="profile-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="admin-card">
+        <h2>Tautan</h2>
+        <p class="click-summary">Jumlah klik tersimpan di Redis dan dibagikan ke semua pengunjung.</p>
+        <div class="link-rows" id="admin-links"></div>
+        <div class="admin-actions">
+          <button class="admin-button secondary" id="add-link" type="button">+ Tambah link</button>
+          <button class="admin-button" id="save-links" type="button">Simpan tautan</button>
+        </div>
+        <p class="admin-error" id="links-message" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </section>
+  <audio id="background-music" loop preload="none"></audio>
+  <button class="music-button" id="music-button" type="button" aria-label="Putar musik" title="Putar musik">
+    <svg id="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+  </button>
+  <div class="modal-backdrop" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <div class="modal">
+      <button class="modal-close" id="close-modal" type="button" aria-label="Tutup">×</button>
+      <h2 id="qr-title">Bagikan Velink-mu</h2>
+      <p>Scan QR code untuk membuka halaman ini</p>
+      <img class="qr-image" id="qr-image" alt="QR code untuk halaman ini">
+      <div class="modal-link" id="current-url"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const demoProfile = {
+        name: "Nama Kamu",
+        username: "@username",
+        bio: "Semua yang kamu cari, ada di sini ✨",
+        photoUrl: "https://api.dicebear.com/9.x/notionists/svg?seed=velink-demo",
+        theme: "neo",
+        musicUrl: "",
+        links: [
+          { id: "whatsapp", label: "Chat WhatsApp", url: "https://example.com/whatsapp", icon: "💬" },
+          { id: "store", label: "Web Store", url: "https://example.com/store", icon: "🛍️" },
+          { id: "topup", label: "Top Up Game", url: "https://example.com/topup", icon: "🎮" },
+          { id: "bot", label: "Sewa Bot", url: "https://example.com/bot", icon: "🤖" },
+          { id: "instagram", label: "Instagram", url: "https://instagram.com/", icon: "📸" },
+          { id: "tiktok", label: "TikTok", url: "https://tiktok.com/", icon: "🎵" }
+        ]
+      };
+      const $ = (selector) => document.querySelector(selector);
+      const linkList = $("#link-list");
+      const safeUrl = (value) => {
+        try {
+          const url = new URL(value);
+          return ["https:", "http:"].includes(url.protocol) ? url.href : null;
+        } catch { return null; }
+      };
+      function render(profile) {
+        const theme = ["neo", "dark", "pastel", "glass"].includes(profile.theme) ? profile.theme : "neo";
+        document.body.className = `theme-${theme}`;
+        const title = (profile.name || "Nama Kamu").trim();
+        $("#profile-name").textContent = title;
+        $("#profile-handle").textContent = (profile.username || "@username").startsWith("@") ? (profile.username || "@username") : `@${profile.username}`;
+        $("#profile-bio").textContent = profile.bio || "";
+        const photo = safeUrl(profile.photoUrl || "");
+        if (photo && new URL(photo).protocol === "https:") $("#profile-photo").src = photo;
+        document.querySelector('meta[property="og:title"]').content = `${title} — Velink`;
+        document.querySelector('meta[property="og:description"]').content = profile.bio || "Satu link untuk semuanya.";
+        document.querySelector('meta[property="og:image"]').content = photo || demoProfile.photoUrl;
+        document.querySelector('meta[name="twitter:title"]').content = `${title} — Velink`;
+        document.querySelector('meta[name="twitter:description"]').content = profile.bio || "Satu link untuk semuanya.";
+        document.querySelector('meta[name="twitter:image"]').content = photo || demoProfile.photoUrl;
+        linkList.replaceChildren();
+        (Array.isArray(profile.links) ? profile.links : []).forEach((link, index) => {
+          const url = safeUrl(link.url);
+          if (!url || !link.label) return;
+          const anchor = document.createElement("a");
+          anchor.className = "link-card";
+          anchor.href = url;
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+          anchor.style.animationDelay = `${Math.min(index * 65, 390)}ms`;
+          anchor.setAttribute("aria-label", `${link.label}, buka di tab baru`);
+          const icon = document.createElement("span");
+          icon.className = "link-icon";
+          icon.setAttribute("aria-hidden", "true");
+          icon.textContent = link.icon || "🔗";
+          const label = document.createElement("span");
+          label.className = "link-label";
+          label.textContent = link.label;
+          const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          arrow.setAttribute("viewBox", "0 0 24 24");
+          arrow.setAttribute("fill", "none");
+          arrow.setAttribute("stroke", "currentColor");
+          arrow.setAttribute("stroke-width", "1.8");
+          arrow.classList.add("link-arrow");
+          arrow.innerHTML = '<path d="M5 12h14m-6-6 6 6-6 6"></path>';
+          anchor.append(icon, label, arrow);
+          anchor.addEventListener("click", () => {
+            if (link.id) fetch("/api/click", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: link.id }), keepalive: true }).catch(error => console.warn("Click tracking gagal:", error));
+          });
+          linkList.append(anchor);
+        });
+        $("#empty-links").style.display = linkList.children.length ? "none" : "block";
+        const audio = $("#background-music");
+        const musicUrl = safeUrl(profile.musicUrl || "");
+        if (musicUrl && new URL(musicUrl).protocol === "https:") {
+          audio.src = musicUrl;
+          $("#music-button").classList.add("visible");
+        } else {
+          audio.removeAttribute("src");
+          $("#music-button").classList.remove("visible");
+        }
+      }
+      async function loadProfile() {
+        try {
+          const response = await fetch("/api/profile", { headers: { Accept: "application/json" } });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await response.json();
+          render(result.profile || result);
+        } catch (error) {
+          render(demoProfile);
+          $("#load-notice").textContent = "Menampilkan contoh karena data profil belum tersedia.";
+        }
+        function setAdminMessage(element, message, success = false) {
+          element.textContent = message;
+          element.classList.toggle("admin-success", success);
+        }
+        async function apiRequest(path, options = {}) {
+          const response = await fetch(path, {
+            ...options,
+            headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.error || `Permintaan gagal (${response.status}).`);
+          return result;
+        }
+        function makeLinkRow(link, clicks = 0) {
+          const row = document.createElement("div");
+          row.className = "link-row";
+          row.dataset.id = link.id || `link-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+          row.dataset.clicks = String(clicks);
+          const label = document.createElement("input");
+          label.dataset.field = "label";
+          label.value = link.label || "";
+          label.maxLength = 60;
+          label.placeholder = "Label";
+          label.setAttribute("aria-label", "Label link");
+          const url = document.createElement("input");
+          url.dataset.field = "url";
+          url.value = link.url || "";
+          url.type = "url";
+          url.placeholder = "https://...";
+          url.setAttribute("aria-label", "URL link");
+          const icon = document.createElement("input");
+          icon.dataset.field = "icon";
+          icon.className = "row-icon";
+          icon.value = link.icon || "🔗";
+          icon.maxLength = 16;
+          icon.placeholder = "🔗";
+          icon.setAttribute("aria-label", "Ikon link");
+          const tools = document.createElement("div");
+          tools.className = "row-tools";
+          const clickCount = document.createElement("span");
+          clickCount.textContent = `${clicks} klik`;
+          clickCount.title = "Jumlah klik";
+          clickCount.style.cssText = "min-width:48px;color:var(--muted);font-size:10px;text-align:center";
+          const up = document.createElement("button");
+          up.type = "button";
+          up.className = "row-button";
+          up.textContent = "↑";
+          up.setAttribute("aria-label", "Pindah ke atas");
+          up.addEventListener("click", () => { if (row.previousElementSibling) row.parentElement.insertBefore(row, row.previousElementSibling); });
+          const down = document.createElement("button");
+          down.type = "button";
+          down.className = "row-button";
+          down.textContent = "↓";
+          down.setAttribute("aria-label", "Pindah ke bawah");
+          down.addEventListener("click", () => { if (row.nextElementSibling) row.parentElement.insertBefore(row.nextElementSibling, row); });
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "row-button delete";
+          remove.textContent = "×";
+          remove.setAttribute("aria-label", "Hapus link");
+          remove.addEventListener("click", () => row.remove());
+          tools.append(clickCount, up, down, remove);
+          row.append(label, url, icon, tools);
+          return row;
+        }
+        function currentLinks() {
+          return Array.from($("#admin-links").children).map(row => ({
+            id: row.dataset.id,
+            label: row.querySelector('[data-field="label"]').value.trim(),
+            url: row.querySelector('[data-field="url"]').value.trim(),
+            icon: row.querySelector('[data-field="icon"]').value.trim(),
+          }));
+        }
+        function fillDashboard(profile, clicks = {}) {
+          const form = $("#profile-form");
+          for (const field of ["name", "username", "bio", "photoUrl", "theme", "musicUrl"]) {
+            form.elements[field].value = profile[field] || "";
+          }
+          $("#admin-links").replaceChildren(...profile.links.map(link => makeLinkRow(link, clicks[link.id] || 0)));
+          $("#login-card").hidden = true;
+          $("#dashboard").hidden = false;
+          $("#admin-logout").hidden = false;
+        }
+        async function loadDashboard() {
+          try {
+            const data = await apiRequest("/api/profile?stats=1", { headers: { Accept: "application/json" } });
+            fillDashboard(data.profile, data.clicks || {});
+          } catch (error) {
+            if (error.message.includes("Sesi admin")) {
+              $("#login-card").hidden = false;
+              $("#dashboard").hidden = true;
+              $("#admin-logout").hidden = true;
+            } else {
+              setAdminMessage($("#login-error"), error.message);
+            }
+          }
+        }
+        function bootAdmin() {
+          document.body.className = "theme-neo";
+          $("#public-page").hidden = true;
+          $("#admin-page").hidden = false;
+          document.title = "Dashboard Velink";
+          $("#login-form").addEventListener("submit", async event => {
+            event.preventDefault();
+            const password = $("#admin-password").value;
+            try {
+              await apiRequest("/api/admin-login", { method: "POST", body: JSON.stringify({ password }) });
+              $("#admin-password").value = "";
+              setAdminMessage($("#login-error"), "");
+              await loadDashboard();
+            } catch (error) {
+              setAdminMessage($("#login-error"), error.message);
+            }
+          });
+          $("#admin-logout").addEventListener("click", async () => {
+            try {
+              await apiRequest("/api/admin-logout", { method: "POST", body: "{}" });
+              $("#dashboard").hidden = true;
+              $("#admin-logout").hidden = true;
+              $("#login-card").hidden = false;
+            } catch (error) {
+              setAdminMessage($("#login-error"), error.message);
+            }
+          });
+          $("#profile-form").addEventListener("submit", async event => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const saved = Object.fromEntries(new FormData(form).entries());
+            try {
+              await apiRequest("/api/profile", { method: "POST", body: JSON.stringify({ ...saved, links: currentLinks() }) });
+              setAdminMessage($("#profile-message"), "Profil berhasil disimpan.", true);
+            } catch (error) {
+              setAdminMessage($("#profile-message"), error.message);
+            }
+          });
+          $("#add-link").addEventListener("click", () => {
+            if ($("#admin-links").children.length >= 30) {
+              setAdminMessage($("#links-message"), "Maksimal 30 link.");
+              return;
+            }
+            $("#admin-links").append(makeLinkRow({ id: `link-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, label: "", url: "", icon: "🔗" }));
+            $("#admin-links").lastElementChild?.querySelector('[data-field="label"]').focus();
+          });
+          $("#save-links").addEventListener("click", async () => {
+            const form = $("#profile-form");
+            const saved = Object.fromEntries(new FormData(form).entries());
+            try {
+              await apiRequest("/api/profile", { method: "POST", body: JSON.stringify({ ...saved, links: currentLinks() }) });
+              setAdminMessage($("#links-message"), "Tautan berhasil disimpan.", true);
+            } catch (error) {
+              setAdminMessage($("#links-message"), error.message);
+            }
+          });
+          loadDashboard();
+        }
+      }
+      $("#share-button").addEventListener("click", async () => {
+        const data = { title: `${$("#profile-name").textContent} — Velink`, text: "Satu link untuk semuanya.", url: location.href };
+        try {
+          if (navigator.share) await navigator.share(data);
+          else if (navigator.clipboard) {
+            await navigator.clipboard.writeText(location.href);
+            $("#share-button").lastChild.textContent = " Tersalin!";
+            setTimeout(() => { $("#share-button").lastChild.textContent = " Bagikan"; }, 1800);
+          } else window.prompt("Salin link ini:", location.href);
+        } catch (error) {
+          if (error.name !== "AbortError") $("#load-notice").textContent = "Link tidak dapat dibagikan. Coba salin alamat halaman.";
+        }
+      });
+      const modal = $("#qr-modal");
+      $("#qr-button").addEventListener("click", () => {
+        const pageUrl = location.href.split("#")[0];
+        $("#qr-image").src = `https://api.qrserver.com/v1/create-qr-code/?size=380x380&margin=8&data=${encodeURIComponent(pageUrl)}`;
+        $("#current-url").textContent = pageUrl;
+        modal.classList.add("open");
+        $("#close-modal").focus();
+      });
+      const closeModal = () => { modal.classList.remove("open"); $("#qr-button").focus(); };
+      $("#close-modal").addEventListener("click", closeModal);
+      modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+      const audio = $("#background-music");
+      $("#music-button").addEventListener("click", async () => {
+        try {
+          if (audio.paused) {
+            await audio.play();
+            $("#music-button").setAttribute("aria-label", "Jeda musik");
+            $("#music-button").title = "Jeda musik";
+            $("#music-icon").innerHTML = '<path d="M8 5v14m8-14v14"></path>';
+          } else {
+            audio.pause();
+            $("#music-button").setAttribute("aria-label", "Putar musik");
+            $("#music-button").title = "Putar musik";
+            $("#music-icon").innerHTML = '<path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>';
+          }
+        } catch { $("#load-notice").textContent = "Musik tidak dapat diputar. Periksa URL audio."; }
+      });
+      if (location.pathname.replace(/\/+$/, "") === "/admin") bootAdmin();
+      else loadProfile();
+    })();
+  </script>
+</body>
+</html>
